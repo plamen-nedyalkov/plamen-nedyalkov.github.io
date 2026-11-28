@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>provex – show who reviewed every change</title>
+<meta name="description" content="provex reports, for every merged pull request, who approved it, whether the approval was on the final commit, whether checks passed and whether it was AI-assisted.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="provex – show who reviewed every change">
+<meta property="og:description" content="Review evidence for every merged pull request, in one command or one GitHub Action. Free for personal use and public repositories.">
+<meta property="og:image" content="https://plamen-nedyalkov.github.io/assets/og.png">
+<meta property="og:url" content="https://plamen-nedyalkov.github.io/provex/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="frame">
+    <a class="owner" href="../"><span class="mark" aria-hidden="true"></span>Plamen Nedyalkov</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../#tools" aria-current="page">Tools</a>
+      <a href="#start">Get started</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="frame">
+      <h1>Show your auditor who reviewed every change.</h1>
+      <p class="lead">provex looks at every pull request merged in a period and reports who
+        approved it, whether that approval was on the code that was merged, whether checks
+        passed, and whether the change was AI-assisted.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/marketplace/actions/provex-evidence-report">Add to GitHub Actions</a>
+        <a class="btn" href="https://github.com/plamen-nedyalkov/provex">View the source</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="frame">
+      <figure>
+        <div class="specimen">
+          <img src="../assets/provex-report.jpg" width="1080" height="1125"
+            alt="A provex HTML report. Header: 7 of 11 pull requests need attention. Below, a table of pull requests with status, review, checks and AI columns.">
+        </div>
+        <figcaption>The HTML report for one day of a popular open-source project. Names, titles and commit IDs are anonymized.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="frame">
+      <h2>What it checks</h2>
+      <dl class="facts">
+        <div><dt>Independent approval</dt>
+          <dd>Someone who wrote none of the change approved the final commit. The PR author and
+            every commit author count as authors, and bot approvals never count.</dd></div>
+        <div><dt>Approvals on older code</dt>
+          <dd>The code changed after it was approved, so what was merged is not what was
+            reviewed.</dd></div>
+        <div><dt>Checks</dt>
+          <dd>Whether every status and check run on the final commit passed, failed, or was
+            never reported.</dd></div>
+        <div><dt>AI assistance</dt>
+          <dd>Commit trailers and accounts from Copilot, Claude, Cursor, Codex, Gemini and other
+            agents, plus your own rules.</dd></div>
+      </dl>
+      <p class="fine">It runs on your machine or in your CI. There are no accounts, no servers and
+        no telemetry; the only network traffic is to the GitHub API, and only when you give it a
+        token. The report is supporting evidence, not a compliance certification: detection is
+        heuristic, and the <a href="https://github.com/plamen-nedyalkov/provex#limitations">limitations</a>
+        are listed in every report.</p>
+    </div>
+  </section>
+
+  <section class="section" id="start">
+    <div class="frame">
+      <h2>Get started</h2>
+      <p>As a GitHub Action, it writes a report every month and uploads it as a workflow artifact:</p>
+<pre><code>- uses: actions/checkout@v4
+  with:
+    fetch-depth: 0
+- uses: plamen-nedyalkov/provex@v0.5.1
+  with:
+    format: html
+    fail-on: not-approved,ai-unreviewed</code></pre>
+      <p>Or from the command line, with Python 3.11 or newer:</p>
+<pre><code>python -m pip install git+https://github.com/plamen-nedyalkov/provex@v0.5.1
+provex report --repo . --since 2026-11-01 --until 2026-11-30 --format html --out report.html</code></pre>
+      <p>Set <code>GITHUB_TOKEN</code> to include pull request reviews and checks. Without it,
+        provex reports local commits only, fully offline.
+        <a href="https://github.com/plamen-nedyalkov/provex#readme">Full documentation</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="frame">
+      <h2>Pricing</h2>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <div class="price">$0</div>
+          <ul>
+            <li>Personal and non-commercial use</li>
+            <li>Any use on public repositories</li>
+            <li>Every feature, unlimited runs</li>
+          </ul>
+          <a class="btn" href="https://github.com/plamen-nedyalkov/provex">Get provex</a>
+        </div>
+        <div class="plan team">
+          <h3>Team</h3>
+          <div class="price">$20 <small>per month, per organization</small></div>
+          <ul>
+            <li>Commercial use on private repositories</li>
+            <li>Unlimited repositories, users and CI runners</li>
+            <li>Reports without the license notice</li>
+            <li>Email support</li>
+          </ul>
+          <a class="btn primary" href="https://buy.polar.sh/polar_cl_CJGf5duNoSmqD6yL1qZpYVBytqwDiVt4NcHiV2Xcahf">Subscribe to Team</a>
+        </div>
+      </div>
+      <p class="fine">If a company runs provex on its own private code, it needs Team. Payments are
+        handled by Polar. Full terms are in
+        <a href="https://github.com/plamen-nedyalkov/provex/blob/main/COMMERCIAL.md">COMMERCIAL.md</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="frame">
+    <span>provex is made by <a href="../">Plamen Nedyalkov</a></span>
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/plamen-nedyalkov/provex">GitHub</a>
+      <a href="https://www.linkedin.com/in/plamen-nedyalkov-5867b3408/">LinkedIn</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
