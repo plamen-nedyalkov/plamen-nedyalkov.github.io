@@ -14,7 +14,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
+<body class="dark-top">
 <header class="site-head">
   <div class="frame">
     <a class="owner" href="./"><span class="mark" aria-hidden="true"></span>Plamen Nedyalkov</a>
@@ -27,15 +27,29 @@
 </header>
 
 <main>
-  <section class="hero">
+  <section class="hero split">
     <div class="frame">
-      <h1>Small, honest tools for software teams.</h1>
-      <p class="lead">I build command-line tools and GitHub Actions that each answer one question,
-        run on your own machine, and say plainly what they can't do.</p>
-      <div class="actions">
-        <a class="btn primary" href="provex/">See provex</a>
-        <a class="btn" href="https://github.com/plamen-nedyalkov">Follow on GitHub</a>
+      <div class="pitch">
+        <h1>Small, honest tools for software teams.</h1>
+        <p class="lead">I build command-line tools and GitHub Actions that each answer one
+          question, run on your own machine, and say plainly what they can't do.</p>
+        <div class="actions">
+          <a class="btn primary" href="provex/">See provex</a>
+          <a class="btn" href="https://github.com/plamen-nedyalkov">Follow on GitHub</a>
+        </div>
+        <p class="quiet">First tool: provex, change-management evidence for SOC 2 and ISO 27001
+          audits. <a href="provex/sample-report.html">See a sample report</a>.</p>
       </div>
+      <figure class="hero-shot">
+        <a href="provex/" aria-label="Read about provex">
+          <div class="specimen">
+            <img src="assets/provex-report.jpg" width="1080" height="990" fetchpriority="high"
+              srcset="assets/provex-report-640.jpg 640w, assets/provex-report.jpg 1080w"
+              sizes="(max-width: 920px) 100vw, 820px"
+              alt="A provex report: 6 of 11 pull requests need attention, with each flagged pull request, its reasons, reviews and checks.">
+          </div>
+        </a>
+      </figure>
     </div>
   </section>
 
@@ -50,19 +64,18 @@
             <h3>provex</h3>
             <p>Shows who reviewed every merged pull request, whether the approval was on the
               final commit, whether checks passed, and which changes were AI-assisted. The
-              answer an auditor asks for, in one command.</p>
+              answer an auditor asks for, in one command. First month free for teams.</p>
             <div class="actions">
               <a class="btn primary" href="provex/">Read about provex</a>
               <a class="btn" href="https://github.com/marketplace/actions/provex-evidence-report">GitHub Marketplace</a>
             </div>
           </div>
-          <figure>
-            <div class="specimen tall">
-              <img src="assets/provex-report.jpg" width="1080" height="1125"
-                alt="A provex report: 7 of 11 pull requests need attention, with a table listing each pull request, its review status, approvals and checks.">
-            </div>
-            <figcaption>A real provex report for one day of an open-source project, names anonymized.</figcaption>
-          </figure>
+          <div>
+            <div class="out"><span class="big"><span class="bad">6</span> of 11 pull requests need attention.</span><br>
+              5 of 11 (45%) were approved on their final commit by someone who wrote none of the change.</div>
+            <p class="caption">The first line of a real provex report for one day of an open-source
+              project. <a href="provex/sample-report.html">Open the full report</a></p>
+          </div>
         </article>
 
         <article class="tool next">
@@ -79,7 +92,7 @@
     </div>
   </section>
 
-  <section class="section" id="about">
+  <section class="section white" id="about">
     <div class="frame">
       <h2>About</h2>
       <p>I'm Plamen Nedyalkov, a student at the Technical University of Sofia. I build tools

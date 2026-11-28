@@ -75,6 +75,7 @@ p { max-width: 64ch; }
 .state.pending { color: var(--slate); }
 .tool p { color: var(--slate); margin: 14px 0 0; }
 .tool.next { grid-template-columns: 1fr; padding-bottom: 8px; }
+.tool .caption { font-size: 14px; color: var(--slate); margin: 12px 0 0; }
 
 /* The report specimen: the one bold element */
 .specimen { background: var(--specimen); border-radius: 18px; padding: 14px 14px 0;
