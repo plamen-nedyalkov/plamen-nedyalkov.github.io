@@ -95,7 +95,7 @@ font-size:12px;font-weight:650;line-height:1.5;white-space:nowrap}
 .gate{font-size:11.5px;color:var(--bad);font-weight:700}
 .rev{font-size:13px;line-height:1.45}
 .rev .who{font-weight:600}
-.v-good{color:var(--good)}.v-warn{color:var(--warn)}.v-bad{color:var(--bad)}.v-muted{color:var(--mute)}
+.v-info{color:var(--info)}.v-good{color:var(--good)}.v-warn{color:var(--warn)}.v-bad{color:var(--bad)}.v-muted{color:var(--mute)}
 .dash{color:var(--mute)}
 .empty{padding:28px;text-align:center;color:var(--mute);background:var(--panel);
 border:1px solid var(--line);border-radius:14px}
@@ -136,7 +136,7 @@ text-transform:uppercase;color:var(--mute);margin-bottom:4px}
 <div><dt>Source</dt><dd>GitHub pull requests merged in the period (all target branches)</dd></div>
 <div><dt>Generated</dt><dd>2026-11-28T00:21:33Z</dd></div>
 <div><dt>Detection rules</dt><dd>built-in defaults</dd></div>
-<div><dt>Tool</dt><dd>provex 0.6.0</dd></div>
+<div><dt>Tool</dt><dd>provex 0.7.0</dd></div>
 </dl></header>
 <section class="hero">
 <p class="verdict"><span class="n v-bad">6</span> of 11 pull requests need attention.</p>
@@ -151,12 +151,13 @@ text-transform:uppercase;color:var(--mute);margin-bottom:4px}
 <div class="tile t-bad"><div class="n">5</div><div class="l">Self-merged without independent approval</div></div>
 <div class="tile t-muted"><div class="n">0</div><div class="l">Approved by one of its authors</div></div>
 <div class="tile t-warn"><div class="n">3</div><div class="l">Approval on an older commit</div></div>
+<div class="tile t-muted"><div class="n">0</div><div class="l">...of which rebased, same changes</div></div>
 <div class="tile t-bad"><div class="n">2</div><div class="l">Checks failed or pending</div></div>
 <div class="tile t-muted"><div class="n">0</div><div class="l">No checks reported</div></div>
 <div class="tile t-muted"><div class="n">0</div><div class="l">AI-assisted</div></div>
 <div class="tile t-muted"><div class="n">0</div><div class="l">AI-assisted without independent approval</div></div>
 </section>
-<details class="help"><summary>How to read this report</summary><dl><dt><span class="chip k-good">✓ Clean</span></dt><dd>Approved on its final commit by a person who authored none of it; checks passed.</dd><dt><span class="chip k-bad">No independent approval</span></dt><dd>No human who isn&#x27;t an author and who belongs to the repository (owner, organization member or collaborator) approved the final commit. Bot approvals never count.</dd><dt><span class="chip k-bad">Approved by its author</span></dt><dd>The PR opener or one of its commit authors approved it.</dd><dt><span class="chip k-warn">Approval on an older commit</span></dt><dd>An approval was given before the last push, so the final code wasn&#x27;t the code reviewed.</dd><dt><span class="chip k-bad">Checks failed / pending</span></dt><dd>At least one status or check run on the final commit isn&#x27;t green.</dd><dt><span class="chip k-warn">No checks reported</span></dt><dd>The final commit has no statuses or check runs at all.</dd></dl></details>
+<details class="help"><summary>How to read this report</summary><dl><dt><span class="chip k-good">✓ Clean</span></dt><dd>Approved on its final commit by a person who authored none of it; checks passed.</dd><dt><span class="chip k-bad">No independent approval</span></dt><dd>No human who isn&#x27;t an author and who belongs to the repository (owner, organization member or collaborator) approved the final commit. Bot approvals never count.</dd><dt><span class="chip k-bad">Approved by its author</span></dt><dd>The PR opener or one of its commit authors approved it.</dd><dt><span class="chip k-warn">Approval on an older commit</span></dt><dd>An approval was given before the last push, and the code changed (or could not be compared) since, so the final code may not be the code reviewed.</dd><dt><span class="chip k-info">Rebased after approval, same changes</span></dt><dd>Every approval is on an older commit whose changes match the merged ones exactly, typically a rebase. Shown so it can be told apart from code that changed after review; it still does not count as an approval of the final commit.</dd><dt><span class="chip k-bad">Checks failed / pending</span></dt><dd>At least one status or check run on the final commit isn&#x27;t green.</dd><dt><span class="chip k-warn">No checks reported</span></dt><dd>The final commit has no statuses or check runs at all.</dd></dl></details>
 <h2>Needs attention <span class="count">6</span></h2>
 <table><thead><tr><th class="c-status">Status</th><th>Pull request</th><th class="c-review">Review</th><th class="c-checks">Checks</th><th class="c-ai">AI</th></tr></thead><tbody>
 <tr class="r-bad"><td class="c-status" data-label="Status"><div class="stack"><span class="chip k-bad">No independent approval</span><span class="chip k-bad">Checks failed or pending</span></div></td><td class="c-pr" data-label="Pull request"><div class="t"><span class="num">#1</span>Pull request 1 (title anonymized)</div><div class="sub">by <b>dependency-bot[bot]</b> · merged by <b>dev-1</b> (an author) · <time title="2026-11-24T10:08:00Z">2026-11-24 10:08</time></div><div class="sub">also committed: <b>dev-1</b> · head <code>3f9a1c2e7b4d</code></div></td><td class="c-review" data-label="Review"><span class="v-muted">No approvals</span></td><td class="c-checks" data-label="Checks"><span class="chip k-bad">✕ Failed / pending</span></td><td class="c-ai none" data-label="AI"><span class="dash">—</span></td></tr>
@@ -181,6 +182,7 @@ text-transform:uppercase;color:var(--mute);margin-bottom:4px}
 <li>Check status is read from the GitHub API when the report runs, not snapshotted at merge time; re-runs after merge can change it. &#x27;Checks passed&#x27; requires every reported status and check run to have succeeded; a PR with no reported checks is counted separately, not as failed.</li>
 <li>Review follows the four-eyes principle: a change&#x27;s authors are the PR opener and every commit author, and only an approval on the final head commit by a human who authored none of it and belongs to the repository (owner, organization member or collaborator, per GitHub&#x27;s author association) counts as independent. Commit authors are known only when their commit email is linked to a GitHub account.</li>
 <li>Approvals use each reviewer&#x27;s latest decisive review (approve, request changes, dismissed). Bot approvals, and approvals submitted after the merge, are listed but never count as approval by another person. Merging is not approving: a merge by an author is reported as self-merged.</li>
+<li>For an approval on an older commit, provex compares the change that commit makes with the merged change, both measured from where the PR&#x27;s final version branched off: same files, same status, and identical file contents or identical added and removed lines (line numbers and context ignored). A match is labelled &#x27;same changes&#x27; (typically a rebase) but still does not count as an approval of the final commit. When GitHub no longer has the older commit, lists 300+ files, or a binary file differs, no claim is made.</li>
 <li>Only pull requests merged on GitHub are included; commits pushed directly to a branch are not covered in PR mode.</li>
 </ul>
-<footer>Generated by provex 0.6.0. provex is free for personal use and public repositories. Commercial use on private repositories requires a provex Team license: <a href="https://github.com/plamen-nedyalkov/provex#pricing" rel="noopener noreferrer">https://github.com/plamen-nedyalkov/provex#pricing</a></footer></div></body></html>
+<footer>Generated by provex 0.7.0. provex is free for personal use and public repositories. Commercial use on private repositories requires a provex Team license: <a href="https://github.com/plamen-nedyalkov/provex#pricing" rel="noopener noreferrer">https://github.com/plamen-nedyalkov/provex#pricing</a></footer></div></body></html>
